@@ -1,80 +1,67 @@
-pipeline {
-    agent any
-
-    tools {
-        maven 'Maven'
-        jdk 'JDK25'
-    }
-
-    stages {
-
-        // Stage 1: Checkout source code
-        stage('Checkout') {
-            steps {
-                slackSend(
-                    channel: 'C0CSC9ACEM8',
-                    color: '#439FE0',
-                    message: "🚀 *STARTED:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] haas started.\n<${env.BUILD_URL}|View Build>"
-                )
-
-                git branch: 'main',
-                    url: 'https://github.com/Naveen04jan/ven.git',
-                    credentialsId: 'github-Token'
-
-                echo 'Source code downloaded successfully'
-            }
-        }
-
-        // Stage 2: Build the application
-        stage('Build') {
-            steps {
-                bat 'mvn clean compile'
-            }
-        }
-
-        // Stage 3: Execute test cases
-        stage('Test') {
-            steps {
-                bat 'mvn test'
-            }
-        }
-
-        // Stage 4: Package the application
-        stage('Package') {
-            steps {
-                bat 'mvn package'
-            }
-        }
-
-        // Stage 5: Run the application
-        stage('Run Application') {
-            steps {
-                bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
-            }
-        }
-    }
-
-    post {
-        success {
-            slackSend(
-                channel: 'C0CSC9ACEM8',
-                color: 'good',
-                message: "✅ *SUCCESS:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] built and ran successfully.\n<${env.BUILD_URL}|View Build>"
-            )
-        }
-        failure {
-            slackSend(
-                channel: 'C0CSC9ACEM8',
-                color: 'danger',
-                message: "❌ *FAILURE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] failed.\n<${env.BUILD_URL}console|View Console Logs>"
-            )
-        }
-        unstable {
-            slackSend(
-                channel: 'C0CSC9ACEM8',
-                color: 'warning',
-                message: "⚠️ *UNSTABLE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] finished with test warnings or failures.\n<${env.BUILD_URL}|View Build>"
-            )
-        }
-    }
+pipeline{
+agaent any
+tools{
+maven 'Maven'
+jdk 'JDK25'
 }
+stages{
+stage('Checkout'){
+    steps{
+            slacksend(
+            channel:'C0CU8FFDPE2',
+            colour:'#439FE0',
+            message:"*Started*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] has started\n<${BUILD_URL}|view build>"
+            )
+            git branch:'main',
+            url:'https://github.com/Poorvika2006/maven-project.git',
+            credentialsId:'git-token'
+            echo 'source code downloaded successfully'
+            }
+          }
+          stage('Build'){
+          steps{
+              bat 'mvn clean compile'
+              }
+            }
+            stage('Test'){
+            steps{
+                bat 'mvn test'
+                }
+            }
+            stage('Package'){
+                steps{
+                    bat 'mvn package'
+                    }
+                }
+            stage('Run Application'){
+                steps{
+                    bat 'mvn exec:java -Dexec.mainClass:"com.example.app.App"'
+                    }
+                    }
+                    }
+                    post{
+                        success{
+                            slacksend(
+                            channel:'C0CU8FFDPE2',
+                            colour:'good',
+                            message:"*SUCCESS*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] success\n<${BUILD_URL}|View Build>"
+                            )
+                            }
+                            failure{
+                            slacksend(
+                            channel:'C0CU8FFDPE2',
+                            colour:'danger',
+                            message:"*FAILED*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] failure \n<${BUILD_URL}console|View Console Logs>"
+                            )
+                            }
+                           unstable{
+                            slacksend(
+                            channel:'C0CU8FFDPE2',
+                            colour:'warning',
+                            message:"*UNSTABLE*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] unstable \n<${BUILD_URL}|View Build>"
+                            )
+                            }
+                            }
+                            }
+                            
+                            
