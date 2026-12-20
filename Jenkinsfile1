@@ -7,7 +7,7 @@ jdk 'JDK25'
 stages{
 stage('Checkout'){
     steps{
-            slacksend(
+            slackSend(
             channel:'C0CU8FFDPE2',
             colour:'#439FE0',
             message:"*Started*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] has started\n<${BUILD_URL}|view build>"
@@ -41,21 +41,21 @@ stage('Checkout'){
                     }
                     post{
                         success{
-                            slacksend(
+                            slackSend(
                             channel:'C0CU8FFDPE2',
                             colour:'good',
                             message:"*SUCCESS*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] success\n<${BUILD_URL}|View Build>"
                             )
                             }
                             failure{
-                            slacksend(
+                            slackSend(
                             channel:'C0CU8FFDPE2',
                             colour:'danger',
                             message:"*FAILED*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] failure \n<${BUILD_URL}console|View Console Logs>"
                             )
                             }
                            unstable{
-                            slacksend(
+                            slackSend(
                             channel:'C0CU8FFDPE2',
                             colour:'warning',
                             message:"*UNSTABLE*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] unstable \n<${BUILD_URL}|View Build>"
