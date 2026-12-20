@@ -31,7 +31,7 @@ stages
         }
         stage('Run Application'){
           steps{
-                bat 'mvn java exec:Dexec-java.mainClass="com.example.app.App"'
+                bat 'mvn exec:java-Dexec.mainClass="com.example.app.App"'
               }
             }
           }
