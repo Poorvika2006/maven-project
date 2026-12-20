@@ -38,7 +38,7 @@ stages
         post{
           success{
               emailext(
-                          subject:"SUCCESS:${JOB_NAME}#${BUILD_NUMBER}",
+                          subject:"SUCCESSS:${JOB_NAME}#${BUILD_NUMBER}",
                           body:"build success!\nCheck:${BUILD_URL}",
                           to:"poorvikagujjar01@gmail.com"
                         )
