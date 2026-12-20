@@ -9,7 +9,7 @@ stage('Checkout'){
     steps{
             slackSend(
             channel:'C0CU8FFDPE2',
-            colour:'#439FE0',
+            color:'#439FE0',
             message:"*Started*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] has started\n<${BUILD_URL}|view build>"
             )
             git branch:'main',
@@ -43,21 +43,21 @@ stage('Checkout'){
                         success{
                             slackSend(
                             channel:'C0CU8FFDPE2',
-                            colour:'good',
+                            color:'good',
                             message:"*SUCCESS*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] success\n<${BUILD_URL}|View Build>"
                             )
                             }
                             failure{
                             slackSend(
                             channel:'C0CU8FFDPE2',
-                            colour:'danger',
+                            color:'danger',
                             message:"*FAILED*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] failure \n<${BUILD_URL}console|View Console Logs>"
                             )
                             }
                            unstable{
                             slackSend(
                             channel:'C0CU8FFDPE2',
-                            colour:'warning',
+                            color:'warning',
                             message:"*UNSTABLE*:'${env.JOB_NAME}`[#${env.BUILD_NUMBER}] unstable \n<${BUILD_URL}|View Build>"
                             )
                             }
