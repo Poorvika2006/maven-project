@@ -37,14 +37,14 @@ stages
           }
         post{
           success{
-              emailtext(
+              emailext(
                           subject:"SUCCESS:${JOB_NAME}#${BUILD_NUMBER}",
                           body:"build success!\nCheck:${BUILD_URL}",
                           to:"poorvikagujjar01@gmail.com"
                         )
                       }
              failure{
-              emailtext(
+              emailext(
                           subject:"FAILURE ${JOB_NAME}#${BUILD_NUMBER}",
                           body:"build failed!\nCheck:${BUILD_URL}",
                           to:"poorvikagujjar01@gmail.com"
