@@ -1,0 +1,55 @@
+pipeline{
+  agent any
+  tools{
+    jdk 'JDK25'
+    maven 'Maven'
+  }
+  stages
+  {
+    stage('Checkout')
+    {
+      steps{
+        git branch: 'main',
+        url: 'https://github.com/Poorvika2006/maven-project.git',
+        credentialsId: 'github-token'
+      }
+    }
+    stage('Build'){
+      steps{
+        bat 'mvn clean compile'
+      }
+    }
+    stage('Test'){
+      steps{
+        bat 'mvn test'
+      }
+    }
+    stage('Package'){
+      steps{
+        bart 'mvn package'
+      }
+    }
+    stage('Run Apllication'){
+      steps{
+        bat 'exec:java -Dexec.mainClass="com.example.app.App'
+      }
+    }
+  }
+  posts{
+    success{
+      emailext(
+       subject:"SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}', 
+        body: "Build succeeded!\nCheck: ${BUILD_URL}',
+        to: 'poorvikagujjar@gmail.com'
+        )
+    }
+    failure{
+      emailext(
+      subject: 'failure of pipeline' ${JOB_NAME} #${BUILD_NUMBER}', 
+      body: 'pipeline failed'\nCheck: ${BUILD_URL}',
+      to: 'poorvikagujjar@gmail.com')
+    }
+  }
+}
+    
+        
