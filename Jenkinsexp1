@@ -39,7 +39,7 @@ pipeline {
         success { 
             emailext( 
                 subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}", 
-                body: "pipeline executed successfully!\nCheck: ${BUILD_URL}", 
+                body: "pipeline executedd successfully!\nCheck: ${BUILD_URL}", 
                 to: "poorvikagujjar@gmail.com" 
             ) 
         } 
