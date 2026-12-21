@@ -31,23 +31,23 @@ pipeline{
     }
     stage('Run Apllication'){
       steps{
-        bat 'exec:java -Dexec.mainClass="com.example.app.App'
+        bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
       }
     }
   }
   posts{
     success{
       emailext(
-       subject:"SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}', 
-        body: "Build succeeded!\nCheck: ${BUILD_URL}',
+       subject:"SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}", 
+        body: "Build succeeded!\nCheck: ${BUILD_URL}",
         to: 'poorvikagujjar@gmail.com'
         )
     }
     failure{
       emailext(
-      subject: 'failure of pipeline' ${JOB_NAME} #${BUILD_NUMBER}', 
-      body: 'pipeline failed'\nCheck: ${BUILD_URL}',
-      to: 'poorvikagujjar@gmail.com')
+      subject: "failure of pipeline' ${JOB_NAME} #${BUILD_NUMBER}", 
+      body: "pipeline failed'\nCheck: ${BUILD_URL}",
+      to: "poorvikagujjar@gmail.com")
     }
   }
 }
